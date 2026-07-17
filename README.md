@@ -7,7 +7,7 @@
 This is a simple chess engine that users can play with. The website has account feature where users can log in and save their own ratings.
 Leaderboard page is also included so they can compare themselves with other users in the database. The highlight, which is the chess engine, features personalities such as noobas, berserker, professor. They are bots that have their own personality and playing style. To be specific, their so-called personality comes from the difference in weight for their evaluation profiles, for instance,attacking player like berserker has more mobility weight while professor has  balanced weight for all profiles (material, position, mobility, king safety).
 
-I like to play chess since I was young, so making a chess bot is dream come true. Although the bots are still doing mistakes and dumb moves sometimes, it is already considered an achievement for me since I realised my goal of making a chess bot. By using the knowledge I gained during the CS50 lectures, I am able to make a simple website with backends and simple UI, with the help of my AI partner. Below are more detailed explanation and technique used to make this chess bot.
+I like to play chess since I was young, so making a chess bot is a dream come true. Although the bots are still making mistakes and dumb moves sometimes, it is already considered as an achievement for me since I realised my goal of making a chess bot. By using the knowledge I gained during the CS50 lectures, I am able to make a chess engine in a website with backends and simple UI, with the help of my AI partner. Below are  detailed explanations, limitations and techniques used to make this chess bot.
     
 
 ## Features
