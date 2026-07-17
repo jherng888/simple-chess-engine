@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block main %}
+<h2>{{ user.username }}'s Profile</h2>
+<p>Current Elo: {{ user.elo }}</p>
+<table class="table">
+    <thead><tr><th>Opponent</th><th>Result</th><th>Elo Change</th><th>Date</th></tr></thead>
+    <tbody>
+    {% for g in games %}
+        <tr><td>{{ g.opponent_name }}</td><td>{{ g.result }}</td><td>{{ g.elo_change }}</td><td>{{ g.played_at }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

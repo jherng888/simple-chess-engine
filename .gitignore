@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+chess.db
+flask_session/
+.vscode/

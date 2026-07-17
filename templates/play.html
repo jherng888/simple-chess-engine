@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block main %}
+<h2>Playing against: {{ personality }}</h2>
+<p>You are playing as: {{ human_color|capitalize }}</p>
+<div style="display:flex; gap:40px;">
+    <div id="board" style="width:400px;"></div>
+    <div>
+        <!-- default is empty string if not provided -->
+        <p id="status">{{ initial_status|default('') }}</p>
+        <p id="explanation">{{ initial_explanation|default('') }}</p>
+    </div>
+</div>
+<script>
+    window.initialFen = "{{ initial_fen|default('start') }}";
+    window.humanColor = "{{ human_color|default('white') }}";
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="/static/script.js"></script>
+{% endblock %}
