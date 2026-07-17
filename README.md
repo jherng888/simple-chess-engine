@@ -1,7 +1,7 @@
 # Simple Chess Engine
 
 ## Video Demo
-[YouTube link — record this last, after everything else is done]
+https://youtu.be/2Af5drBRhDY
 
 ## Description
 This is a simple chess engine that users can play with. The website has account feature where users can log in and save their own ratings.
