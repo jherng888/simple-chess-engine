@@ -46,5 +46,5 @@ Used Github Copilot for debugging guidance
 ## How to Run
 1. `pip install -r requirements.txt`
 2. `python init_db.py` (creates the database)
-3. `python app.py` or `flask run`
+3. `python app.py` or `flask run`/`python -m flask --app app run`
 4. Visit `http://127.0.0.1:5000`
