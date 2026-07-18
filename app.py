@@ -165,19 +165,21 @@ def custom_bot():
         depth = int(request.form.get("depth"))
         name = request.form.get("name") or "Custom Bot"
 
+        board = new_game()
         games[session["user_id"]] = {
-            "board": new_game(),
+            "board": board,
             "personality": name,
             "weights": weights,
             "depth": depth,
+            "human_color": chess.WHITE,
             # custom bots don't affect ranked Elo
-            "opponent_elo": None,   
+            "opponent_elo": None,
             "opponent_name": name,
         }
         return render_template(
             "play.html",
             personality=name,
-            initial_fen='start',
+            initial_fen=board.fen(),
             initial_status='',
             initial_explanation='',
             human_color='white'
@@ -201,9 +203,16 @@ def move():
     weights = game["weights"]
     depth = game["depth"]
 
-    #data input from the browser 
+    # data input from the browser
     data = request.get_json()
-    human_move = chess.Move.from_uci(data["move"])
+    try:
+        human_move = chess.Move.from_uci(data["move"])
+    except ValueError:
+        return jsonify({"error": "invalid move format"}), 400
+
+    if human_move not in board.legal_moves:
+        return jsonify({"error": "illegal move"}), 400
+
     make_move(board, human_move)
 
     if is_game_over(board):
@@ -304,4 +313,4 @@ def profile():
 
 
 if __name__ == "__main__":
-    app.run
+    app.run()

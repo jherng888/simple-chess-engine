@@ -51,6 +51,13 @@ function handleMove(source, target) {
     })
     .then(response => response.json())
     .then(data => {
+        if (data.error) {
+            document.getElementById('status').innerText = "Error: " + data.error;
+            game.undo();
+            board.position(game.fen());
+            return;
+        }
+
         game.load(data.fen);           
         board.position(data.fen);      
 
@@ -62,6 +69,11 @@ function handleMove(source, target) {
 
         document.getElementById('status').innerText = "Bot played: " + data.botMove;
         document.getElementById('explanation').innerText = data.explanation;
+    })
+    .catch(error => {
+        document.getElementById('status').innerText = "Network error: " + error;
+        game.undo();
+        board.position(game.fen());
     });
 }
 //data is used to update the board and display the bot's move and explanation.
