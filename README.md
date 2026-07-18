@@ -1,7 +1,7 @@
 # Simple Chess Engine
 
 ## Video Demo
-[YouTube link — record this last, after everything else is done]
+https://youtu.be/2Af5drBRhDY
 
 ## Description
 This is a simple chess engine that users can play with. The website has account feature where users can log in and save their own ratings.
@@ -13,7 +13,7 @@ I like to play chess since I was young, so making a chess bot is a dream come tr
 ## Features
 - Custom chess engine: minimax search with alpha-beta pruning and move ordering
 - Evaluation function combining material, positional (piece-square tables), mobility, and king safety factors
-- Four selectable bot personalities (Berserker, Wall, Hoarder, Professor) driven by different evaluation weight profiles
+- Six selectable bot personalities (Noobas, Berserker, Wall, Hoarder, Professor, ICBM) driven by different evaluation weight profiles
 - Custom bot builder — choose your own search depth and evaluation weights
 - Move explanations — bot explains its reasoning in plain English after each move
 - User accounts, Elo rating system, leaderboard, and game history
@@ -46,5 +46,5 @@ Used Github Copilot for debugging guidance
 ## How to Run
 1. `pip install -r requirements.txt`
 2. `python init_db.py` (creates the database)
-3. `python app.py`
+3. `python app.py` or `flask run`
 4. Visit `http://127.0.0.1:5000`
